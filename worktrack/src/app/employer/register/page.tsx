@@ -107,7 +107,13 @@ export default function EmployerRegisterPage() {
       showToast("Organization registered. Please verify your email to continue.", "success");
       router.push(`/employer/login?email=${encodeURIComponent(form.email)}`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Registration failed", "error");
+      const pgError = err as { code?: string; message?: string };
+      if (pgError.code === "23505" && pgError.message?.includes("org_code")) {
+        setErrors((prev) => ({ ...prev, orgCode: "This organization code is already taken. Please choose a different one." }));
+        showToast("That organization code is already in use.", "error");
+      } else {
+        showToast(err instanceof Error ? err.message : "Registration failed", "error");
+      }
     } finally {
       setLoading(false);
     }

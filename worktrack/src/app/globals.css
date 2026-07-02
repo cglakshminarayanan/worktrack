@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 250 248;
+  --bg-elevated: 255 255 255;
+  --bg-sunken: 243 242 238;
+  --border: 230 228 221;
+  --text: 18 23 43;
+  --text-muted: 100 105 122;
+  --ring: 255 138 61;
+}
+
+.dark {
+  --bg: 11 14 26;
+  --bg-elevated: 18 23 43;
+  --bg-sunken: 8 10 19;
+  --border: 37 44 73;
+  --text: 244 244 242;
+  --text-muted: 156 163 184;
+  --ring: 255 163 94;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-stamp-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--bg))];
+}
+
+.surface {
+  background-color: rgb(var(--bg-elevated));
+  border: 1px solid rgb(var(--border));
+}
+
+.surface-sunken {
+  background-color: rgb(var(--bg-sunken));
+}
+
+.text-muted {
+  color: rgb(var(--text-muted));
+}
